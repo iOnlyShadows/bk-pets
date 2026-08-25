@@ -304,8 +304,16 @@
       transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
       text-align: center;
       white-space: nowrap;
+      max-width: 100%;
       position: relative;
       overflow: hidden;
+    }
+
+    /* Em telas estreitas o rotulo quebra em vez de estourar a largura da pagina */
+    @media (max-width: 640px) {
+      .btn {
+        white-space: normal;
+      }
     }
 
     .btn-whatsapp {
@@ -537,6 +545,11 @@
       align-items: center;
     }
 
+    .hero-content,
+    .hero-media {
+      min-width: 0;
+    }
+
     @media (min-width: 992px) {
       .hero-grid {
         grid-template-columns: 1.1fr 0.9fr;
@@ -605,7 +618,7 @@
 
     .hero-trust-badges {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
       gap: 12px;
       margin-top: 18px;
       padding-top: 20px;
@@ -746,7 +759,7 @@
     /* SERVICES SECTION */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 28px;
     }
 
@@ -848,7 +861,7 @@
     /* DIFFERENTIALS SECTION (Por que escolher) */
     .differentials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 24px;
     }
 
@@ -978,7 +991,7 @@
     /* GALLERY SECTION */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: 18px;
     }
 
@@ -1110,7 +1123,7 @@
     /* REVIEWS / TESTIMONIALS SECTION */
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 24px;
     }
 
@@ -1239,7 +1252,7 @@
     /* LOCATION & HOURS SECTION */
     .location-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 32px;
       align-items: stretch;
     }
@@ -1478,7 +1491,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: 40px;
       margin-bottom: 48px;
     }
