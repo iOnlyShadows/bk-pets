@@ -5,7 +5,9 @@ Landing page profissional, moderna e responsiva para o pet shop **BK Pet's** (Ca
 ## 📍 Sobre o Negócio
 - **Nome:** BK Pet's (F A Beker BK Pets - ME)
 - **Segmento:** Pet Shop, Banho & Tosa e Fabricação Própria de Artigos Pet
-- **Endereço:** R. São Paulo, 1151 - Centro (Shopping 4 Estações) — Cascavel/PR
+- **Unidades em Cascavel / PR:**
+  - **Loja 1:** Rua da Amizade, Nº 709 — Bairro 14 de Novembro
+  - **Loja 2:** Rua São Paulo (Shopping 4 Estações) — Sala 1151 — Centro
 - **Telefone / WhatsApp:** +55 (45) 99987-8987
 - **Instagram:** [@bkpet.s](https://www.instagram.com/bkpet.s/)
 - **Shopee:** [Beker Agropet / BK Pets](https://shopee.com.br/bekeragropet#product_list)

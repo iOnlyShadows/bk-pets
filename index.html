@@ -43,12 +43,38 @@
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "R. São Paulo, 1151 - Centro (Shopping 4 Estações)",
+      "streetAddress": "Rua São Paulo, Shopping 4 Estações, Sala 1151 - Centro",
       "addressLocality": "Cascavel",
       "addressRegion": "PR",
       "postalCode": "85801-020",
       "addressCountry": "BR"
     },
+    "department": [
+      {
+        "@type": "PetStore",
+        "name": "BK Pet's - Loja 1 (14 de Novembro)",
+        "telephone": "+5545999878987",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua da Amizade, 709 - Bairro 14 de Novembro",
+          "addressLocality": "Cascavel",
+          "addressRegion": "PR",
+          "addressCountry": "BR"
+        }
+      },
+      {
+        "@type": "PetStore",
+        "name": "BK Pet's - Loja 2 (Centro / Shopping 4 Estações)",
+        "telephone": "+5545999878987",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua São Paulo, Shopping 4 Estações, Sala 1151 - Centro",
+          "addressLocality": "Cascavel",
+          "addressRegion": "PR",
+          "addressCountry": "BR"
+        }
+      }
+    ],
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -24.9575,
@@ -1181,35 +1207,53 @@
     /* LOCATION & HOURS SECTION */
     .location-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(32px, 5vw, 56px);
-      align-items: start;
-    }
-
-    @media (min-width: 992px) {
-      .location-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      align-items: stretch;
     }
 
     .location-card-info {
       background-color: var(--bg-surface);
       border-radius: var(--radius-xl);
-      padding: clamp(24px, 4vw, 36px);
+      padding: clamp(24px, 4vw, 32px);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .location-card-info:hover {
+      border-color: var(--primary-subtle);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-4px);
+    }
+
+    .location-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .store-badge-name {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .location-status-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: var(--radius-full);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       width: fit-content;
     }
@@ -1234,7 +1278,8 @@
     .location-detail-group {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+      flex-grow: 1;
     }
 
     .loc-detail-row {
@@ -1275,7 +1320,7 @@
     .hours-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       margin-top: 6px;
     }
 
@@ -1288,7 +1333,7 @@
     }
 
     .hours-table td {
-      padding: 8px 0;
+      padding: 6px 0;
       color: var(--text-muted);
     }
 
@@ -1307,20 +1352,25 @@
       color: var(--primary);
     }
 
-    .location-map-container {
-      height: 100%;
-      min-height: 420px;
-      border-radius: var(--radius-xl);
+    .location-card-map {
+      height: 190px;
+      border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-md);
-      border: 2px solid var(--border-color);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
     }
 
-    .location-map-container iframe {
+    .location-card-map iframe {
       width: 100%;
       height: 100%;
-      min-height: 420px;
       border: 0;
+    }
+
+    .location-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
     }
 
     /* FINAL CTA BANNER */
@@ -1608,7 +1658,7 @@
         <a href="#" class="logo" aria-label="BK Pet's - Início">
           <img src="img/logo.jpg" alt="Logo Oficial BK Pet's" width="46" height="46" class="logo-img">
           <span>BK Pet's</span>
-          <span class="logo-badge">Centro</span>
+          <span class="logo-badge">2 Lojas em Cascavel</span>
         </a>
 
         <!-- Menu Desktop -->
@@ -1620,13 +1670,13 @@
             <li><a href="#galeria" class="nav-link">Galeria</a></li>
             <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
             <li><a href="#faq" class="nav-link">Dúvidas</a></li>
-            <li><a href="#contato" class="nav-link">Onde Estamos</a></li>
+            <li><a href="#contato" class="nav-link">Nossas Lojas</a></li>
           </ul>
         </nav>
 
         <!-- CTA Header -->
         <div class="header-actions">
-          <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20BK%20Pet%27s%20Centro." 
+          <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20as%20lojas%20da%20BK%20Pet%27s." 
              class="btn btn-whatsapp btn-sm" 
              target="_blank" 
              rel="noopener noreferrer"
@@ -1656,7 +1706,7 @@
       <a href="#galeria" class="mobile-nav-link">Galeria</a>
       <a href="#avaliacoes" class="mobile-nav-link">Avaliações</a>
       <a href="#faq" class="mobile-nav-link">Perguntas Frequentes</a>
-      <a href="#contato" class="mobile-nav-link">Localização & Contato</a>
+      <a href="#contato" class="mobile-nav-link">Nossas Lojas & Contato</a>
     </div>
   </header>
 
@@ -1673,7 +1723,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
             </svg>
-            <span>Rua São Paulo, 1151 • Centro — Cascavel/PR</span>
+            <span>2 Lojas em Cascavel • 14 de Novembro & Centro</span>
           </div>
 
           <h1 class="hero-title">
@@ -1681,12 +1731,12 @@
           </h1>
 
           <p class="hero-subtitle">
-            Banho e tosa humanizado sem estresse, rações selecionadas e <strong>caminhas artesanais de fabricação própria</strong>. No Centro de Cascavel, ao lado da Feira do Produtor!
+            Banho e tosa humanizado sem estresse, rações selecionadas e <strong>caminhas artesanais de fabricação própria</strong>. Atendimento com dedicação total na <strong>Loja 1 (14 de Novembro)</strong> e na <strong>Loja 2 (Centro - Shopping 4 Estações)</strong>!
           </p>
 
           <!-- CTAs Primário e Secundário -->
           <div class="hero-ctas">
-            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20banho%20e%20tosa%20para%20meu%20pet%20na%20BK%20Pet%27s%20do%20Centro." 
+            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20banho%20e%20tosa%20para%20meu%20pet%20na%20BK%20Pet%27s." 
                class="btn btn-whatsapp btn-lg" 
                target="_blank" 
                rel="noopener noreferrer">
@@ -1696,14 +1746,12 @@
               <span>Agendar Banho e Tosa</span>
             </a>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=BK%20Pet's%20R.%20S%C3%A3o%20Paulo%2C%201151%20-%20Centro%20Cascavel%20PR" 
-               class="btn btn-secondary btn-lg" 
-               target="_blank" 
-               rel="noopener noreferrer">
+            <a href="#contato" 
+               class="btn btn-secondary btn-lg">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
               </svg>
-              <span>Como Chegar</span>
+              <span>Ver Nossas 2 Lojas</span>
             </a>
           </div>
 
@@ -2459,25 +2507,18 @@
 
         <details class="faq-item fade-in-up">
           <summary class="faq-question">
-            <span>Onde fica exatamente a loja do Centro?</span>
+            <span>Onde ficam as 2 lojas da BK Pet's em Cascavel?</span>
             <svg class="faq-icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </summary>
           <div class="faq-answer">
-            Nossa unidade central está localizada na <strong>Rua São Paulo, 1151 (Shopping 4 Estações)</strong>, em frente/ao lado da tradicional Feira do Produtor de Cascavel. Uma localização central prática com estacionamento e fácil acesso.
-          </div>
-        </details>
-
-        <details class="faq-item fade-in-up">
-          <summary class="faq-question">
-            <span>Vocês possuem outras unidades em Cascavel?</span>
-            <svg class="faq-icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </summary>
-          <div class="faq-answer">
-            Sim! Além da unidade Centro na Rua São Paulo, nossa rede conta com lojas na Rua Pio XII, 1394 (Bairro Neva) e na Rua da Amizade, 709 (Bairro 14 de Novembro), além da nossa loja oficial na Shopee.
+            A <strong>BK Pet's</strong> conta com 2 lojas físicas em Cascavel para sua comodidade:
+            <ul style="margin: 8px 0 8px 20px; line-height: 1.7;">
+              <li><strong>Loja 1:</strong> Rua da Amizade, Nº 709 — Bairro 14 de Novembro.</li>
+              <li><strong>Loja 2:</strong> Rua São Paulo (Shopping 4 Estações) — Sala 1151 — Centro (ao lado da Feira do Produtor).</li>
+            </ul>
+            Ambas as unidades contam com estrutura completa, banho e tosa, rações, farmácia e nossas caminhas de fabricação própria!
           </div>
         </details>
 
@@ -2486,26 +2527,29 @@
   </section>
 
   <!-- ================================================================= -->
-  <!-- 10. LOCALIZAÇÃO E HORÁRIOS -->
+  <!-- 10. LOCALIZAÇÃO E HORÁRIOS DAS 2 LOJAS -->
   <!-- ================================================================= -->
   <section class="section" id="contato">
     <div class="container">
       <div class="section-header fade-in-up">
-        <span class="section-tag">Onde Estamos & Horários</span>
-        <h2 class="section-title">Venha nos visitar no Centro de Cascavel</h2>
+        <span class="section-tag">Nossas Unidades & Horários</span>
+        <h2 class="section-title">Venha nos visitar em uma de nossas 2 lojas</h2>
         <p class="section-desc">
-          Estamos de portas abertas para receber você e seu companheiro com muito carinho.
+          Escolha a unidade mais perto de você em Cascavel e traga seu melhor amigo para uma experiência cheia de carinho.
         </p>
       </div>
 
       <div class="location-grid">
         
-        <!-- Informações e Horários -->
-        <div class="location-card-info fade-in-up">
-          <div>
-            <div id="statusBadge" class="location-status-badge status-open">
+        <!-- LOJA 1: 14 DE NOVEMBRO -->
+        <article class="location-card-info fade-in-up">
+          <div class="location-card-header">
+            <div>
+              <span class="store-badge-name">Loja 1 — 14 de Novembro</span>
+            </div>
+            <div class="location-status-badge store-status-badge status-open">
               <span class="status-dot"></span>
-              <span id="statusText">Aberto Agora</span>
+              <span class="status-text">Aberto Agora</span>
             </div>
           </div>
 
@@ -2518,9 +2562,9 @@
                 </svg>
               </div>
               <div class="loc-text">
-                <strong>Endereço no Centro:</strong>
-                <p>R. São Paulo, 1151 (Shopping 4 Estações) — Centro</p>
-                <p>Cascavel - PR, CEP: 85801-020 (Próximo à Feira do Produtor)</p>
+                <strong>Endereço Loja 1:</strong>
+                <p>Rua da Amizade, Nº 709 — Bairro 14 de Novembro</p>
+                <p>Cascavel - PR, CEP: 85804-240</p>
               </div>
             </div>
 
@@ -2532,9 +2576,8 @@
                 </svg>
               </div>
               <div class="loc-text">
-                <strong>Telefone & WhatsApp Oficial:</strong>
-                <p><a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Entro%20em%20contato%20pelo%20site%20da%20BK%20Pet%27s." target="_blank" rel="noopener noreferrer">(45) 99987-8987 (Clique para conversar)</a></p>
-                <p><a href="tel:+5545999878987">Ligar para +55 (45) 99987-8987</a></p>
+                <strong>WhatsApp / Atendimento:</strong>
+                <p><a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20BK%20Pet%27s%20-%20Loja%201%20%2814%20de%20Novembro%29." target="_blank" rel="noopener noreferrer">(45) 99987-8987 (Clique para conversar)</a></p>
               </div>
             </div>
 
@@ -2548,60 +2591,135 @@
               </div>
               <div class="loc-text" style="width: 100%;">
                 <strong>Horário de Funcionamento:</strong>
-                <table class="hours-table" id="hoursTable">
-                  <tr data-day="1">
-                    <td>Segunda-feira</td>
-                    <td>08:00 – 19:00</td>
-                  </tr>
-                  <tr data-day="2">
-                    <td>Terça-feira</td>
-                    <td>08:00 – 19:00</td>
-                  </tr>
-                  <tr data-day="3">
-                    <td>Quarta-feira</td>
-                    <td>08:00 – 19:00</td>
-                  </tr>
-                  <tr data-day="4">
-                    <td>Quinta-feira</td>
-                    <td>08:00 – 19:00</td>
-                  </tr>
-                  <tr data-day="5">
-                    <td>Sexta-feira</td>
-                    <td>08:00 – 19:00</td>
-                  </tr>
-                  <tr data-day="6">
-                    <td>Sábado</td>
-                    <td>08:00 – 13:00</td>
-                  </tr>
-                  <tr data-day="0">
-                    <td>Domingo</td>
-                    <td>Fechado</td>
-                  </tr>
+                <table class="hours-table">
+                  <tr data-day="1"><td>Segunda-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="2"><td>Terça-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="3"><td>Quarta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="4"><td>Quinta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="5"><td>Sexta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="6"><td>Sábado</td><td>08:00 – 13:00</td></tr>
+                  <tr data-day="0"><td>Domingo</td><td>Fechado</td></tr>
                 </table>
               </div>
             </div>
           </div>
 
-          <div>
-            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20se%20h%C3%A1%20hor%C3%A1rio%20livre%20hoje%20na%20BK%20Pet%27s." 
+          <!-- Mapa Embutido Loja 1 -->
+          <div class="location-card-map">
+            <iframe 
+              src="https://www.google.com/maps?q=Rua+da+Amizade+709+Cascavel+PR&output=embed" 
+              title="Localização da BK Pet's Loja 1 na Rua da Amizade 709 Cascavel PR"
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <!-- Ações Loja 1 -->
+          <div class="location-card-actions">
+            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20BK%20Pet%27s%20-%20Loja%201%20%2814%20de%20Novembro%29." 
                class="btn btn-whatsapp" 
-               style="width: 100%;"
                target="_blank" 
                rel="noopener noreferrer">
-              <span>Verificar Horário Livre no WhatsApp</span>
+              <span>Agendar na Loja 1 (14 de Nov.)</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+da+Amizade%2C+709+-+14+de+Novembro+Cascavel+PR" 
+               class="btn btn-secondary btn-sm" 
+               target="_blank" 
+               rel="noopener noreferrer">
+              <span>Como Chegar na Loja 1 (Maps)</span>
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Mapa Interativo Google Maps -->
-        <div class="location-map-container fade-in-up">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3616.482813134375!2d-53.461674923955685!3d-24.98335437784964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f3d41076f7f2b1%3A0x7d878ebec646ad12!2sR.%20S%C3%A3o%20Paulo%2C%201151%20-%20Centro%2C%20Cascavel%20-%20PR%2C%2085801-020!5e0!3m2!1spt-BR!2sbr!4v1716300000000!5m2!1spt-BR!2sbr" 
-            title="Localização da BK Pet's na Rua São Paulo 1151 Centro Cascavel PR"
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
+        <!-- LOJA 2: CENTRO (SHOPPING 4 ESTAÇÕES) -->
+        <article class="location-card-info fade-in-up">
+          <div class="location-card-header">
+            <div>
+              <span class="store-badge-name">Loja 2 — Centro</span>
+            </div>
+            <div class="location-status-badge store-status-badge status-open">
+              <span class="status-dot"></span>
+              <span class="status-text">Aberto Agora</span>
+            </div>
+          </div>
+
+          <div class="location-detail-group">
+            <!-- Endereço -->
+            <div class="loc-detail-row">
+              <div class="loc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div class="loc-text">
+                <strong>Endereço Loja 2:</strong>
+                <p>Rua São Paulo (Shopping 4 Estações) — Sala 1151 — Centro</p>
+                <p>Cascavel - PR, CEP: 85801-020 (Ao lado da Feira do Produtor)</p>
+              </div>
+            </div>
+
+            <!-- WhatsApp & Telefone -->
+            <div class="loc-detail-row">
+              <div class="loc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+              </div>
+              <div class="loc-text">
+                <strong>WhatsApp / Atendimento:</strong>
+                <p><a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20BK%20Pet%27s%20-%20Loja%202%20%28Centro%20-%20Shopping%204%20Esta%C3%A7%C3%B5es%29." target="_blank" rel="noopener noreferrer">(45) 99987-8987 (Clique para conversar)</a></p>
+              </div>
+            </div>
+
+            <!-- Tabela de Horários -->
+            <div class="loc-detail-row">
+              <div class="loc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="loc-text" style="width: 100%;">
+                <strong>Horário de Funcionamento:</strong>
+                <table class="hours-table">
+                  <tr data-day="1"><td>Segunda-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="2"><td>Terça-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="3"><td>Quarta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="4"><td>Quinta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="5"><td>Sexta-feira</td><td>08:00 – 19:00</td></tr>
+                  <tr data-day="6"><td>Sábado</td><td>08:00 – 13:00</td></tr>
+                  <tr data-day="0"><td>Domingo</td><td>Fechado</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa Embutido Loja 2 -->
+          <div class="location-card-map">
+            <iframe 
+              src="https://www.google.com/maps?q=Rua+Sao+Paulo+1151+Cascavel+PR&output=embed" 
+              title="Localização da BK Pet's Loja 2 no Shopping 4 Estações Cascavel PR"
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <!-- Ações Loja 2 -->
+          <div class="location-card-actions">
+            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20BK%20Pet%27s%20-%20Loja%202%20%28Centro%20-%20Shopping%204%20Esta%C3%A7%C3%B5es%29." 
+               class="btn btn-whatsapp" 
+               target="_blank" 
+               rel="noopener noreferrer">
+              <span>Agendar na Loja 2 (Centro)</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=BK%20Pet's%20R.%20S%C3%A3o%20Paulo%2C%201151%20-%20Centro%20Cascavel%20PR" 
+               class="btn btn-secondary btn-sm" 
+               target="_blank" 
+               rel="noopener noreferrer">
+              <span>Como Chegar na Loja 2 (Maps)</span>
+            </a>
+          </div>
+        </article>
 
       </div>
     </div>
@@ -2696,21 +2814,17 @@
           </ul>
         </div>
 
-        <!-- Coluna 3: Nossas Lojas em Cascavel -->
+        <!-- Coluna 3: Nossas 2 Lojas em Cascavel -->
         <div class="footer-col">
-          <h3 class="footer-title">Unidades Cascavel - PR</h3>
+          <h3 class="footer-title">Nossas 2 Lojas em Cascavel</h3>
           <ul class="footer-links">
             <li>
-              <strong>Unidade Centro:</strong><br>
-              R. São Paulo, 1151 (Shopping 4 Estações)
+              <strong>Loja 1 (14 de Novembro):</strong><br>
+              Rua da Amizade, Nº 709 — Bairro 14 de Novembro
             </li>
             <li>
-              <strong>Unidade Neva:</strong><br>
-              R. Pio XII, 1394 — Neva
-            </li>
-            <li>
-              <strong>Unidade 14 de Novembro:</strong><br>
-              R. da Amizade, 709 — 14 de Novembro
+              <strong>Loja 2 (Centro):</strong><br>
+              Rua São Paulo (Shopping 4 Estações) — Sala 1151
             </li>
           </ul>
         </div>
@@ -2864,7 +2978,7 @@
       });
     }
 
-    // 4. Status de Horário Aberto / Fechado em Tempo Real
+    // 4. Status de Horário Aberto / Fechado em Tempo Real para as 2 Lojas
     function checkBusinessStatus() {
       const now = new Date();
       const day = now.getDay(); // 0 = Domingo, 1 = Segunda, ..., 6 = Sábado
@@ -2872,12 +2986,9 @@
       const minutes = now.getMinutes();
       const currentTime = hours * 60 + minutes;
 
-      const statusBadge = document.getElementById('statusBadge');
-      const statusText = document.getElementById('statusText');
-      const hoursTable = document.getElementById('hoursTable');
-
-      // Destacar dia atual na tabela
-      if (hoursTable) {
+      // Destacar dia atual em todas as tabelas de horários
+      const allHoursTables = document.querySelectorAll('.hours-table');
+      allHoursTables.forEach(hoursTable => {
         const rows = hoursTable.querySelectorAll('tr');
         rows.forEach(row => {
           if (parseInt(row.getAttribute('data-day')) === day) {
@@ -2886,7 +2997,7 @@
             row.classList.remove('current-day');
           }
         });
-      }
+      });
 
       let isOpen = false;
 
@@ -2902,15 +3013,18 @@
         }
       }
 
-      if (statusBadge && statusText) {
+      // Atualizar todos os badges de status das lojas
+      const allBadges = document.querySelectorAll('.store-status-badge');
+      allBadges.forEach(badge => {
+        const textSpan = badge.querySelector('.status-text');
         if (isOpen) {
-          statusBadge.className = 'location-status-badge status-open';
-          statusText.textContent = 'Aberto Agora • Atendendo';
+          badge.className = 'location-status-badge store-status-badge status-open';
+          if (textSpan) textSpan.textContent = 'Aberto Agora • Atendendo';
         } else {
-          statusBadge.className = 'location-status-badge status-closed';
-          statusText.textContent = 'Fechado no Momento • Agende pelo WhatsApp';
+          badge.className = 'location-status-badge store-status-badge status-closed';
+          if (textSpan) textSpan.textContent = 'Fechado • Agende pelo WhatsApp';
         }
-      }
+      });
     }
 
     checkBusinessStatus();
