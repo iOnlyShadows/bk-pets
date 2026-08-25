@@ -552,9 +552,16 @@
     }
 
     .hero-subtitle {
-      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+      font-size: clamp(1.02rem, 1.25vw, 1.15rem);
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-main);
     }
 
     .hero-ctas {
@@ -1730,9 +1737,11 @@
             O carinho, cuidado e estilo que o seu <span>melhor amigo</span> merece.
           </h1>
 
-          <p class="hero-subtitle">
-            Banho e tosa humanizado sem estresse, rações selecionadas e <strong>caminhas artesanais de fabricação própria</strong>. Atendimento com dedicação total na <strong>Loja 1 (14 de Novembro)</strong> e na <strong>Loja 2 (Centro - Shopping 4 Estações)</strong>!
-          </p>
+          <div class="hero-subtitle">
+            <p><strong>Cuidado de verdade em cada detalhe.</strong></p>
+            <p>Banho e tosa humanizado, sem estresse, rações selecionadas e caminhas artesanais feitas por nós. Tudo para oferecer mais conforto, carinho e bem-estar ao seu pet.</p>
+            <p><strong>Atendimento dedicado em nossas duas lojas:</strong> 14 de Novembro e Centro — Shopping 4 Estações.</p>
+          </div>
 
           <!-- CTAs Primário e Secundário -->
           <div class="hero-ctas">
