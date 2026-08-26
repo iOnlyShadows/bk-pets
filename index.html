@@ -552,6 +552,176 @@
       }
     }
 
+
+    /* HERO: palco de fotos com transicao suave (estilo video) */
+    .hero-stage {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid var(--bg-surface);
+      background-color: var(--bg-alt);
+    }
+
+    @media (min-width: 640px) {
+      .hero-stage {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* No celular os pontinhos sobem para nao brigarem com o botao flutuante */
+    @media (max-width: 639px) {
+      .hero-dots {
+        top: 14px;
+        bottom: auto;
+      }
+
+      .hero-stage-caption {
+        right: 16px;
+      }
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+    }
+
+    /* Ken Burns: a foto ativa cresce devagar e da sensacao de video */
+    .hero-stage.is-animated .hero-slide.is-active {
+      animation: hero-kenburns 14s ease-out forwards;
+    }
+
+    @keyframes hero-kenburns {
+      from { transform: scale(1.001); }
+      to   { transform: scale(1.09); }
+    }
+
+    .hero-stage-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    .hero-stage-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 76px;
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .hero-stage-caption.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .hero-dots {
+      position: absolute;
+      right: 14px;
+      bottom: 18px;
+      display: flex;
+      gap: 7px;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: var(--radius-full);
+      border: none;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hero-dot:hover {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-dot[aria-selected="true"] {
+      width: 22px;
+      background-color: #FFFFFF;
+    }
+
+    .hero-media-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .hero-media-chip svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hero-media-chip strong {
+      color: var(--text-main);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 46ch;
+    }
+
+    .hero-lede strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Revelacao em cascata dos elementos do hero */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: hero-reveal-in 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes hero-reveal-in {
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero-reveal:nth-child(1) { animation-delay: 0.05s; }
+    .hero-reveal:nth-child(2) { animation-delay: 0.15s; }
+    .hero-reveal:nth-child(3) { animation-delay: 0.25s; }
+    .hero-reveal:nth-child(4) { animation-delay: 0.35s; }
+    .hero-reveal:nth-child(5) { animation-delay: 0.45s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .hero-stage.is-animated .hero-slide.is-active {
+        animation: none;
+      }
+      .hero-slide {
+        transition: none;
+      }
+    }
+
     /* HERO SECTION */
     .hero {
       padding-top: clamp(36px, 5vw, 64px);
@@ -619,19 +789,6 @@
       display: inline-block;
     }
 
-    .hero-subtitle {
-      font-size: clamp(1.02rem, 1.25vw, 1.15rem);
-      color: var(--text-muted);
-      line-height: 1.65;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-subtitle strong {
-      color: var(--text-main);
-    }
-
     .hero-ctas {
       display: flex;
       flex-direction: column;
@@ -680,64 +837,6 @@
 
     .hero-media {
       position: relative;
-    }
-
-    .hero-image-wrapper {
-      position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      border: 4px solid var(--bg-surface);
-    }
-
-    .hero-image-wrapper img {
-      width: 100%;
-      height: clamp(320px, 45vw, 480px);
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-
-    .hero-image-wrapper:hover img {
-      transform: scale(1.03);
-    }
-
-    .hero-floating-tag {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border: 1px solid var(--border-subtle);
-      max-width: 90%;
-    }
-
-    .hero-floating-icon {
-      width: 40px;
-      height: 40px;
-      background-color: var(--primary-light);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .hero-floating-text strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .hero-floating-text span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
     }
 
     /* SOCIAL PROOF BAR */
@@ -1984,26 +2083,24 @@
       <div class="hero-grid">
         
         <!-- Conteúdo Textual -->
-        <div class="hero-content fade-in-up">
-          <div class="hero-badge-location">
+        <div class="hero-content">
+          <div class="hero-reveal hero-badge-location">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
             </svg>
             <span>2 Lojas em Cascavel • 14 de Novembro & Centro</span>
           </div>
 
-          <h1 class="hero-title">
-            O carinho, cuidado e estilo que o seu <span>melhor amigo</span> merece.
+          <h1 class="hero-reveal hero-title">
+            O carinho que o seu <span>melhor amigo</span> merece.
           </h1>
 
-          <div class="hero-subtitle">
-            <p><strong>Cuidado de verdade em cada detalhe.</strong></p>
-            <p>Banho e tosa humanizado, sem estresse, rações selecionadas e caminhas artesanais feitas por nós. Tudo para oferecer mais conforto, carinho e bem-estar ao seu pet.</p>
-            <p><strong>Atendimento dedicado em nossas duas lojas:</strong> 14 de Novembro e Centro — Shopping 4 Estações.</p>
-          </div>
+          <p class="hero-reveal hero-lede">
+            Banho e tosa <strong>sem estresse</strong>, rações selecionadas e caminhas feitas por nós — em duas lojas de Cascavel.
+          </p>
 
           <!-- CTAs Primário e Secundário -->
-          <div class="hero-ctas">
+          <div class="hero-reveal hero-ctas">
             <a href="#agendar" class="btn btn-whatsapp btn-lg">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2"></rect>
@@ -2023,53 +2120,80 @@
             </a>
           </div>
 
-          <!-- Selos de Confiança -->
-          <div class="hero-trust-badges">
+          <!-- Selos de Confiança (os números sobem de zero ao aparecer) -->
+          <div class="hero-reveal hero-trust-badges">
             <div class="trust-badge-item">
               <div class="trust-badge-number">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B">
                   <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
                 </svg>
-                <span>4.9 / 5.0</span>
+                <span data-count="4.9" data-decimais="1" data-sufixo=" / 5.0">4.9 / 5.0</span>
               </div>
               <span class="trust-badge-label">Atendimento dedicado e carinhoso</span>
             </div>
 
             <div class="trust-badge-item">
-              <div class="trust-badge-number">+10 Anos</div>
+              <div class="trust-badge-number">
+                <span data-count="10" data-prefixo="+" data-sufixo=" Anos">+10 Anos</span>
+              </div>
               <span class="trust-badge-label">Tradição e fábrica própria em Cascavel</span>
             </div>
 
             <div class="trust-badge-item">
-              <div class="trust-badge-number">+3.000</div>
+              <div class="trust-badge-number">
+                <span data-count="3000" data-prefixo="+" data-milhar="1">+3.000</span>
+              </div>
               <span class="trust-badge-label">Pets atendidos com respeito e carinho</span>
             </div>
           </div>
         </div>
 
-        <!-- Mídia do Hero -->
-        <div class="hero-media fade-in-up">
-          <div class="hero-image-wrapper">
-            <!-- Foto de pet em banho/cuidado acolhedor -->
-            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=80" 
-                 alt="Cuidado e banho carinhoso na BK Pet's em Cascavel PR" 
-                 width="600" 
-                 height="480"
+        <!-- Mídia do Hero: palco com troca suave de fotos -->
+        <!-- PARA TROCAR PELAS FOTOS REAIS: substitua src, alt e data-legenda de cada
+             .hero-slide abaixo (a primeira é a que carrega com prioridade). Formato
+             ideal: 1200px no lado maior, JPG/WebP com menos de 250 KB cada. -->
+        <div class="hero-media hero-reveal">
+          <div class="hero-stage" id="heroStage">
+            <img class="hero-slide is-active"
+                 src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=80"
+                 alt="Pet recebendo banho com carinho na BK Pet's em Cascavel"
+                 data-legenda="Banho humanizado, sem estresse"
+                 width="600" height="450"
                  fetchpriority="high"
                  data-substituir="true">
-            
-            <div class="hero-floating-tag">
-              <div class="hero-floating-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-              <div class="hero-floating-text">
-                <strong>Manejo Humanizado & Sem Gaiolas</strong>
-                <span>Seu pet tratado com a calma e o respeito que ele precisa.</span>
-              </div>
-            </div>
+            <img class="hero-slide"
+                 src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=1200&q=80"
+                 alt="Tosa com acabamento caprichado na BK Pet's"
+                 data-legenda="Tosa com acabamento caprichado"
+                 width="600" height="450"
+                 loading="lazy"
+                 data-substituir="true">
+            <img class="hero-slide"
+                 src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=1200&q=80"
+                 alt="Caminhas pet laváveis de fabricação própria da BK Pet's"
+                 data-legenda="Caminhas laváveis feitas por nós"
+                 width="600" height="450"
+                 loading="lazy"
+                 data-substituir="true">
+            <img class="hero-slide"
+                 src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=80"
+                 alt="Gato recebendo cuidado tranquilo na BK Pet's"
+                 data-legenda="Cuidado tranquilo também para gatos"
+                 width="600" height="450"
+                 loading="lazy"
+                 data-substituir="true">
+
+            <div class="hero-stage-veil"></div>
+            <p class="hero-stage-caption" id="heroCaption" aria-live="off">Banho humanizado, sem estresse</p>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Fotos da BK Pet's"></div>
           </div>
+
+          <p class="hero-media-chip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Manejo humanizado, <strong>sem gaiolas</strong>.</span>
+          </p>
         </div>
 
       </div>
@@ -3655,6 +3779,130 @@
       });
 
       atualizar();
+    })();
+
+    // 7. Hero: troca suave das fotos + contadores dos selos
+    (function initHeroStage() {
+      const stage = document.getElementById('heroStage');
+      const legenda = document.getElementById('heroCaption');
+      const dotsBox = document.getElementById('heroDots');
+      if (!stage || !legenda || !dotsBox) return;
+
+      const slides = Array.from(stage.querySelectorAll('.hero-slide'));
+      if (slides.length < 2) return;
+
+      const INTERVALO = 5200;
+      const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let atual = 0;
+      let timer = null;
+      let pausado = false;
+
+      slides.forEach((slide, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'hero-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(i === 0));
+        dot.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + slides.length);
+        dot.addEventListener('click', () => {
+          irPara(i);
+          reiniciarTimer();
+        });
+        dotsBox.appendChild(dot);
+      });
+      const dots = Array.from(dotsBox.children);
+
+      function irPara(novo) {
+        if (novo === atual) return;
+        slides[atual].classList.remove('is-active');
+        slides[novo].classList.add('is-active');
+        dots[atual].setAttribute('aria-selected', 'false');
+        dots[novo].setAttribute('aria-selected', 'true');
+
+        legenda.classList.add('is-swapping');
+        setTimeout(() => {
+          legenda.textContent = slides[novo].dataset.legenda || '';
+          legenda.classList.remove('is-swapping');
+        }, 380);
+
+        atual = novo;
+      }
+
+      function iniciarTimer() {
+        if (semMovimento || timer) return;
+        timer = setInterval(() => {
+          if (!pausado && !document.hidden) irPara((atual + 1) % slides.length);
+        }, INTERVALO);
+      }
+
+      function pararTimer() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function reiniciarTimer() {
+        pararTimer();
+        iniciarTimer();
+      }
+
+      // Pausa enquanto a pessoa interage com o palco
+      stage.addEventListener('mouseenter', () => { pausado = true; });
+      stage.addEventListener('mouseleave', () => { pausado = false; });
+      stage.addEventListener('focusin', () => { pausado = true; });
+      stage.addEventListener('focusout', () => { pausado = false; });
+
+      if (!semMovimento) stage.classList.add('is-animated');
+      legenda.textContent = slides[0].dataset.legenda || '';
+
+      // So gira enquanto o hero estiver na tela (poupa bateria)
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entradas => {
+          entradas.forEach(e => (e.isIntersecting ? iniciarTimer() : pararTimer()));
+        }, { threshold: 0.2 }).observe(stage);
+      } else {
+        iniciarTimer();
+      }
+    })();
+
+    // Contadores dos selos de confianca
+    (function initContadores() {
+      const alvos = document.querySelectorAll('[data-count]');
+      if (!alvos.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function formatar(valor, el) {
+        const casas = Number(el.dataset.decimais || 0);
+        const texto = el.dataset.milhar
+          ? Math.round(valor).toLocaleString('pt-BR')
+          : valor.toFixed(casas);
+        return (el.dataset.prefixo || '') + texto + (el.dataset.sufixo || '');
+      }
+
+      function animar(el) {
+        const destino = Number(el.dataset.count);
+        if (!isFinite(destino)) return;
+        const duracao = 1300;
+        const inicio = performance.now();
+
+        function passo(agora) {
+          const t = Math.min((agora - inicio) / duracao, 1);
+          const suave = 1 - Math.pow(1 - t, 3);
+          el.textContent = formatar(destino * suave, el);
+          if (t < 1) requestAnimationFrame(passo);
+          else el.textContent = formatar(destino, el);
+        }
+        requestAnimationFrame(passo);
+      }
+
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entradas, o) => {
+        entradas.forEach(e => {
+          if (!e.isIntersecting) return;
+          animar(e.target);
+          o.unobserve(e.target);
+        });
+      }, { threshold: 0.6 });
+      alvos.forEach(el => obs.observe(el));
     })();
   </script>
 </body>
