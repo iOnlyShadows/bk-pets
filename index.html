@@ -12,14 +12,29 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#E65100">
 
-  <!-- Open Graph / Redes Sociais -->
-  <meta property="og:type" content="business.business">
+  <!-- URL canonica do site -->
+  <link rel="canonical" href="https://ionlyshadows.github.io/bk-pets/">
+
+  <!-- Open Graph / Redes Sociais (URLs absolutas: o WhatsApp e o Instagram
+       so montam o card de preview com caminho completo) -->
+  <meta property="og:type" content="website">
   <meta property="og:title" content="BK Pet's | Pet Shop, Banho, Tosa e Artigos Pet em Cascavel - PR">
   <meta property="og:description" content="O cuidado e carinho que seu pet merece no Centro de Cascavel. Agende banho e tosa ou conheça nossas caminhas de fabricação própria pelo WhatsApp!">
-  <meta property="og:url" content="https://wa.me/5545999878987">
-  <meta property="og:image" content="img/logo.jpg">
+  <meta property="og:url" content="https://ionlyshadows.github.io/bk-pets/">
+  <meta property="og:image" content="https://ionlyshadows.github.io/bk-pets/img/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://ionlyshadows.github.io/bk-pets/img/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BK Pet's - banho e tosa humanizado, rações e caminhas de fabricação própria em Cascavel">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="BK Pet's Cascavel">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BK Pet's | Pet Shop, Banho, Tosa e Artigos Pet em Cascavel - PR">
+  <meta name="twitter:description" content="Banho e tosa humanizado, rações selecionadas e caminhas de fabricação própria. 2 lojas em Cascavel - PR.">
+  <meta name="twitter:image" content="https://ionlyshadows.github.io/bk-pets/img/og-cover.jpg">
 
   <!-- Favicon Oficial da Marca -->
   <link rel="icon" href="img/logo.jpg" type="image/jpeg">
@@ -37,8 +52,9 @@
     "name": "BK Pet's",
     "alternateName": "Beker Agropet",
     "legalName": "F A Beker BK Pets - ME",
-    "image": "img/logo.jpg",
-    "url": "https://wa.me/5545999878987",
+    "image": "https://ionlyshadows.github.io/bk-pets/img/og-cover.jpg",
+    "logo": "https://ionlyshadows.github.io/bk-pets/img/logo.jpg",
+    "url": "https://ionlyshadows.github.io/bk-pets/",
     "telephone": "+5545999878987",
     "priceRange": "$$",
     "address": {
@@ -425,7 +441,7 @@
     .nav-list {
       display: none;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -434,6 +450,7 @@
       font-size: 0.95rem;
       color: var(--text-main);
       position: relative;
+      white-space: nowrap;
     }
 
     .nav-link::after {
@@ -518,15 +535,20 @@
       }
     }
 
-    @media (min-width: 992px) {
+    /* O menu horizontal so aparece quando ha espaco de verdade para os 8 itens
+       + logo + CTA; abaixo disso vale a gaveta mobile. */
+    @media (min-width: 1140px) {
       .nav-list {
         display: flex;
       }
-      .logo-badge {
-        display: inline-block;
-      }
       .mobile-menu-btn {
         display: none;
+      }
+    }
+
+    @media (min-width: 1320px) {
+      .logo-badge {
+        display: inline-block;
       }
     }
 
@@ -545,8 +567,16 @@
       align-items: center;
     }
 
-    .hero-content,
-    .hero-media {
+    /* Itens de grid tem min-width: auto por padrao, o que faz uma imagem ou um
+       texto longo esticar a coluna e criar scroll horizontal no celular. */
+    .hero-grid > *,
+    .about-grid > *,
+    .services-grid > *,
+    .differentials-grid > *,
+    .gallery-grid > *,
+    .reviews-grid > *,
+    .location-grid > *,
+    .footer-grid > * {
       min-width: 0;
     }
 
@@ -1596,6 +1626,195 @@
       color: var(--primary);
     }
 
+
+    /* AGENDAMENTO RAPIDO (monta a mensagem pronta do WhatsApp) */
+    .sched {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: clamp(20px, 4vw, 40px);
+    }
+
+    .sched-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .sched-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .sched-step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-subtle);
+      color: var(--primary-dark);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sched-step-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sched-label {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .sched-optional {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip[aria-checked="true"],
+    .chip[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--text-inverse);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+
+    .sched-field {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+    }
+
+    .sched-field:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+
+    .sched-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .sched-inline .sched-field {
+      width: auto;
+      flex: 1 1 190px;
+      min-width: 0;
+    }
+
+    .sched-slots {
+      margin-top: 14px;
+    }
+
+    .sched-note {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 10px;
+    }
+
+    .sched-note.is-closed {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .sched-preview {
+      margin-top: 28px;
+      background-color: var(--bg-alt);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .sched-preview-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .sched-preview-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .sched-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sched-send.is-disabled {
+      background-color: #C7CDD3;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .sched-send.is-disabled:hover {
+      background-color: #C7CDD3;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .sched-hint {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+
     /* FLOATING WHATSAPP BUTTON */
     .whatsapp-floating {
       position: fixed;
@@ -1709,13 +1928,14 @@
         <!-- Menu Desktop -->
         <nav aria-label="Menu Principal">
           <ul class="nav-list">
+            <li><a href="#agendar" class="nav-link">Agendar</a></li>
             <li><a href="#servicos" class="nav-link">Serviços</a></li>
             <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
             <li><a href="#sobre" class="nav-link">Sobre</a></li>
             <li><a href="#galeria" class="nav-link">Galeria</a></li>
             <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
             <li><a href="#faq" class="nav-link">Dúvidas</a></li>
-            <li><a href="#contato" class="nav-link">Nossas Lojas</a></li>
+            <li><a href="#contato" class="nav-link">Lojas</a></li>
           </ul>
         </nav>
 
@@ -1745,6 +1965,7 @@
 
     <!-- Gaveta Menu Mobile -->
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#agendar" class="mobile-nav-link">Agendar Banho e Tosa</a>
       <a href="#servicos" class="mobile-nav-link">Serviços</a>
       <a href="#diferenciais" class="mobile-nav-link">Diferenciais</a>
       <a href="#sobre" class="mobile-nav-link">Sobre Nós</a>
@@ -1783,12 +2004,12 @@
 
           <!-- CTAs Primário e Secundário -->
           <div class="hero-ctas">
-            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20banho%20e%20tosa%20para%20meu%20pet%20na%20BK%20Pet%27s." 
-               class="btn btn-whatsapp btn-lg" 
-               target="_blank" 
-               rel="noopener noreferrer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.13.17 1.74 2.66 4.21 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+            <a href="#agendar" class="btn btn-whatsapp btn-lg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
               <span>Agendar Banho e Tosa</span>
             </a>
@@ -1943,11 +2164,8 @@
               Água morna em temperatura ideal, toalhas individuais esterilizadas, shampoos de linha profissional e secagem tranquila sem causar estresse ao seu cãozinho ou gatinho.
             </p>
             <div class="service-card-footer">
-              <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20banho%20e%20hidrata%C3%A7%C3%A3o%20para%20o%20meu%20pet%20na%20BK%20Pet%27s." 
-                 class="btn btn-whatsapp btn-sm" 
-                 target="_blank" 
-                 rel="noopener noreferrer">
-                <span>Agendar Banho no WhatsApp</span>
+              <a href="#agendar" class="btn btn-whatsapp btn-sm" data-agendar="Banho + Hidratação">
+                <span>Agendar Banho e Hidratação</span>
               </a>
             </div>
           </div>
@@ -2136,7 +2354,120 @@
   </section>
 
   <!-- ================================================================= -->
-  <!-- 5. POR QUE ESCOLHER A BK PET'S (DIFERENCIAIS) -->
+  <!-- 5. AGENDAMENTO RAPIDO -->
+  <!-- ================================================================= -->
+  <section class="section section-alt" id="agendar">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <span class="section-tag">Agendamento Rápido</span>
+        <h2 class="section-title">Monte seu agendamento em 30 segundos</h2>
+        <p class="section-desc">
+          Escolha o serviço, a loja e o melhor horário. A gente monta a mensagem pronta e você só toca em enviar — sem cadastro e sem formulário longo.
+        </p>
+      </div>
+
+      <div class="sched fade-in-up" id="schedBox">
+        <ol class="sched-steps">
+
+          <li class="sched-step">
+            <span class="sched-step-num">1</span>
+            <div class="sched-step-body">
+              <h3 class="sched-label" id="schedServicoLabel">Qual serviço você quer?</h3>
+              <div class="chip-row" role="radiogroup" aria-labelledby="schedServicoLabel" data-group="servico">
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Banho">Banho</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Banho + Tosa Higiênica">Banho + Tosa Higiênica</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Tosa na máquina">Tosa na máquina</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Tosa na tesoura">Tosa na tesoura</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Banho + Hidratação">Banho + Hidratação</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="sched-step">
+            <span class="sched-step-num">2</span>
+            <div class="sched-step-body">
+              <h3 class="sched-label" id="schedLojaLabel">Em qual das nossas lojas?</h3>
+              <div class="chip-row" role="radiogroup" aria-labelledby="schedLojaLabel" data-group="loja">
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="14 de Novembro (Loja 1 — Rua da Amizade, 709)">14 de Novembro</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Centro — Shopping 4 Estações (Loja 2)">Centro — Shopping 4 Estações</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="sched-step">
+            <span class="sched-step-num">3</span>
+            <div class="sched-step-body">
+              <h3 class="sched-label" id="schedPetLabel">Sobre o seu pet <span class="sched-optional">(porte obrigatório, nome opcional)</span></h3>
+              <div class="chip-row" role="radiogroup" aria-labelledby="schedPetLabel" data-group="porte">
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="pequeno">Porte pequeno</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="médio">Porte médio</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="grande">Porte grande</button>
+              </div>
+              <div class="sched-inline" style="margin-top: 12px;">
+                <label class="sched-optional" for="schedPetNome">Nome do pet</label>
+                <input type="text" id="schedPetNome" class="sched-field" maxlength="40" placeholder="Ex.: Thor" autocomplete="off">
+              </div>
+            </div>
+          </li>
+
+          <li class="sched-step">
+            <span class="sched-step-num">4</span>
+            <div class="sched-step-body">
+              <h3 class="sched-label" id="schedDataLabel">Que dia fica bom?</h3>
+              <div class="sched-inline">
+                <input type="date" id="schedData" class="sched-field" aria-labelledby="schedDataLabel">
+                <div class="chip-row" data-group="atalho-data">
+                  <button type="button" class="chip" aria-pressed="false" data-offset="0">Hoje</button>
+                  <button type="button" class="chip" aria-pressed="false" data-offset="1">Amanhã</button>
+                </div>
+              </div>
+
+              <div class="sched-slots">
+                <h3 class="sched-label" id="schedHoraLabel" style="font-size: 0.95rem;">Horários disponíveis</h3>
+                <div class="chip-row" role="radiogroup" aria-labelledby="schedHoraLabel" data-group="hora" id="schedSlots"></div>
+                <p class="sched-note" id="schedNote">Escolha uma data para ver os horários.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="sched-step">
+            <span class="sched-step-num">5</span>
+            <div class="sched-step-body">
+              <h3 class="sched-label" id="schedTutorLabel">Como podemos te chamar? <span class="sched-optional">(opcional)</span></h3>
+              <div class="sched-inline">
+                <input type="text" id="schedTutor" class="sched-field" maxlength="40" placeholder="Seu nome" autocomplete="name" aria-labelledby="schedTutorLabel">
+                <input type="text" id="schedObs" class="sched-field" maxlength="120" placeholder="Alguma observação? Ex.: meu pet é agitado" autocomplete="off" aria-label="Observação">
+              </div>
+            </div>
+          </li>
+
+        </ol>
+
+        <div class="sched-preview">
+          <span class="sched-preview-label">Mensagem que vai para o WhatsApp</span>
+          <p class="sched-preview-text" id="schedPreview" aria-live="polite">Vá preenchendo acima que a mensagem aparece aqui, prontinha para enviar.</p>
+        </div>
+
+        <div class="sched-actions">
+          <a href="https://wa.me/5545999878987"
+             class="btn btn-whatsapp btn-lg sched-send is-disabled"
+             id="schedSend"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-disabled="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.13.17 1.74 2.66 4.21 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+            </svg>
+            <span>Enviar no WhatsApp</span>
+          </a>
+          <p class="sched-hint" id="schedHint">Escolha serviço, loja, porte, data e horário para liberar o envio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- 6. POR QUE ESCOLHER A BK PET'S (DIFERENCIAIS) -->
   <!-- ================================================================= -->
   <section class="section section-alt" id="diferenciais">
     <div class="container">
@@ -2663,10 +2994,9 @@
 
           <!-- Ações Loja 1 -->
           <div class="location-card-actions">
-            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20BK%20Pet%27s%20-%20Loja%201%20%2814%20de%20Novembro%29." 
-               class="btn btn-whatsapp" 
-               target="_blank" 
-               rel="noopener noreferrer">
+            <a href="#agendar"
+               class="btn btn-whatsapp"
+               data-agendar="14 de Novembro (Loja 1 — Rua da Amizade, 709)">
               <span>Agendar na Loja 1 (14 de Nov.)</span>
             </a>
             <a href="https://www.google.com/maps/search/?api=1&query=Rua+da+Amizade%2C+709+-+14+de+Novembro+Cascavel+PR" 
@@ -2753,10 +3083,9 @@
 
           <!-- Ações Loja 2 -->
           <div class="location-card-actions">
-            <a href="https://wa.me/5545999878987?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20BK%20Pet%27s%20-%20Loja%202%20%28Centro%20-%20Shopping%204%20Esta%C3%A7%C3%B5es%29." 
-               class="btn btn-whatsapp" 
-               target="_blank" 
-               rel="noopener noreferrer">
+            <a href="#agendar"
+               class="btn btn-whatsapp"
+               data-agendar="Centro — Shopping 4 Estações (Loja 2)">
               <span>Agendar na Loja 2 (Centro)</span>
             </a>
             <a href="https://www.google.com/maps/search/?api=1&query=BK%20Pet's%20R.%20S%C3%A3o%20Paulo%2C%201151%20-%20Centro%20Cascavel%20PR" 
@@ -3096,6 +3425,237 @@
     } else {
       animatedElements.forEach(el => el.classList.add('is-visible'));
     }
+
+    // 6. Agendamento Rapido: monta a mensagem pronta do WhatsApp
+    (function initAgendamento() {
+      const box = document.getElementById('schedBox');
+      if (!box) return;
+
+      const WHATS = '5545999878987';
+      const dataInput = document.getElementById('schedData');
+      const slotsBox = document.getElementById('schedSlots');
+      const noteEl = document.getElementById('schedNote');
+      const previewEl = document.getElementById('schedPreview');
+      const sendBtn = document.getElementById('schedSend');
+      const hintEl = document.getElementById('schedHint');
+      const petNomeInput = document.getElementById('schedPetNome');
+      const tutorInput = document.getElementById('schedTutor');
+      const obsInput = document.getElementById('schedObs');
+
+      const state = { servico: '', loja: '', porte: '', data: '', hora: '' };
+
+      // Horarios de funcionamento: seg-sex 08:00-19:00, sab 08:00-13:00, dom fechado.
+      // O ultimo horario de entrada fica 1h antes de fechar para dar tempo do atendimento.
+      const EXPEDIENTE = {
+        1: [8, 18], 2: [8, 18], 3: [8, 18], 4: [8, 18], 5: [8, 18],
+        6: [8, 12],
+        0: null
+      };
+
+      function hojeISO() {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        return toISO(d);
+      }
+
+      function toISO(d) {
+        const mes = String(d.getMonth() + 1).padStart(2, '0');
+        const dia = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + mes + '-' + dia;
+      }
+
+      // "2026-08-28" precisa virar data local: new Date(string) seria interpretado como UTC
+      function parseISO(iso) {
+        const partes = iso.split('-').map(Number);
+        return new Date(partes[0], partes[1] - 1, partes[2]);
+      }
+
+      function dataPorExtenso(iso) {
+        const d = parseISO(iso);
+        const txt = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+        return txt.charAt(0).toUpperCase() + txt.slice(1);
+      }
+
+      // Limites do seletor de data: de hoje ate 60 dias a frente
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      const limite = new Date(hoje);
+      limite.setDate(limite.getDate() + 60);
+      dataInput.min = toISO(hoje);
+      dataInput.max = toISO(limite);
+
+      function marcarGrupo(grupo, valor) {
+        box.querySelectorAll('[data-group="' + grupo + '"] .chip').forEach(chip => {
+          chip.setAttribute('aria-checked', String(chip.dataset.value === valor));
+        });
+      }
+
+      function renderSlots() {
+        slotsBox.innerHTML = '';
+        state.hora = '';
+
+        if (!state.data) {
+          noteEl.textContent = 'Escolha uma data para ver os horários.';
+          noteEl.classList.remove('is-closed');
+          return;
+        }
+
+        const dia = parseISO(state.data).getDay();
+        const faixa = EXPEDIENTE[dia];
+
+        if (!faixa) {
+          noteEl.textContent = 'Aos domingos as lojas ficam fechadas. Escolha outro dia. 🐾';
+          noteEl.classList.add('is-closed');
+          return;
+        }
+
+        // Se for hoje, so oferece horarios com pelo menos 1h de antecedencia
+        const agora = new Date();
+        const ehHoje = state.data === hojeISO();
+        const minutoMinimo = ehHoje ? agora.getHours() * 60 + agora.getMinutes() + 60 : -1;
+
+        let criados = 0;
+        for (let h = faixa[0]; h <= faixa[1]; h++) {
+          for (const m of [0, 30]) {
+            if (h === faixa[1] && m > 0) continue;
+            if (h * 60 + m <= minutoMinimo) continue;
+            const rotulo = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip';
+            chip.setAttribute('role', 'radio');
+            chip.setAttribute('aria-checked', 'false');
+            chip.dataset.value = rotulo;
+            chip.textContent = rotulo;
+            slotsBox.appendChild(chip);
+            criados++;
+          }
+        }
+
+        if (!criados) {
+          noteEl.textContent = 'Já passou do horário de hoje. Que tal amanhã? 🐾';
+          noteEl.classList.add('is-closed');
+        } else {
+          noteEl.textContent = ehHoje
+            ? 'Horários de hoje ainda disponíveis para agendar.'
+            : 'Horário sujeito a confirmação da equipe pelo WhatsApp.';
+          noteEl.classList.remove('is-closed');
+        }
+      }
+
+      function montarMensagem() {
+        const linhas = ['Olá! Gostaria de agendar um horário na BK Pet\'s 🐾', ''];
+        if (state.servico) linhas.push('• Serviço: ' + state.servico);
+
+        const petNome = petNomeInput.value.trim();
+        if (state.porte || petNome) {
+          if (petNome && state.porte) linhas.push('• Pet: ' + petNome + ' (porte ' + state.porte + ')');
+          else if (petNome) linhas.push('• Pet: ' + petNome);
+          else linhas.push('• Porte: ' + state.porte);
+        }
+
+        if (state.loja) linhas.push('• Loja: ' + state.loja);
+        if (state.data) linhas.push('• Data: ' + dataPorExtenso(state.data));
+        if (state.hora) linhas.push('• Horário: ' + state.hora);
+
+        const tutor = tutorInput.value.trim();
+        if (tutor) linhas.push('• Tutor(a): ' + tutor);
+
+        const obs = obsInput.value.trim();
+        if (obs) linhas.push('• Observação: ' + obs);
+
+        linhas.push('', 'Enviado pelo site da BK Pet\'s.');
+        return linhas.join('\n');
+      }
+
+      function faltando() {
+        if (!state.servico) return 'o serviço';
+        if (!state.loja) return 'a loja';
+        if (!state.porte) return 'o porte do pet';
+        if (!state.data) return 'a data';
+        if (!state.hora) return 'o horário';
+        return '';
+      }
+
+      function atualizar() {
+        const msg = montarMensagem();
+        const pendente = faltando();
+
+        previewEl.textContent = (state.servico || state.loja || state.porte || state.data)
+          ? msg
+          : 'Vá preenchendo acima que a mensagem aparece aqui, prontinha para enviar.';
+
+        if (pendente) {
+          sendBtn.classList.add('is-disabled');
+          sendBtn.setAttribute('aria-disabled', 'true');
+          sendBtn.removeAttribute('href');
+          hintEl.textContent = 'Falta escolher ' + pendente + '.';
+        } else {
+          sendBtn.classList.remove('is-disabled');
+          sendBtn.setAttribute('aria-disabled', 'false');
+          sendBtn.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+          hintEl.textContent = 'Tudo certo! O WhatsApp abre com a mensagem escrita — é só enviar.';
+        }
+      }
+
+      // Chips de escolha unica (servico, loja, porte e horario)
+      box.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip || !box.contains(chip)) return;
+        const grupo = chip.parentElement.dataset.group;
+
+        if (grupo === 'atalho-data') {
+          const d = new Date();
+          d.setHours(0, 0, 0, 0);
+          d.setDate(d.getDate() + Number(chip.dataset.offset));
+          dataInput.value = toISO(d);
+          state.data = dataInput.value;
+          box.querySelectorAll('[data-group="atalho-data"] .chip').forEach(c => {
+            c.setAttribute('aria-pressed', String(c === chip));
+          });
+          renderSlots();
+          atualizar();
+          return;
+        }
+
+        if (!grupo || !(grupo in state)) return;
+        state[grupo] = chip.dataset.value;
+        marcarGrupo(grupo, chip.dataset.value);
+        atualizar();
+      });
+
+      dataInput.addEventListener('change', () => {
+        state.data = dataInput.value;
+        box.querySelectorAll('[data-group="atalho-data"] .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+        renderSlots();
+        atualizar();
+      });
+
+      [petNomeInput, tutorInput, obsInput].forEach(campo => campo.addEventListener('input', atualizar));
+
+      sendBtn.addEventListener('click', (e) => {
+        if (sendBtn.getAttribute('aria-disabled') === 'true') {
+          e.preventDefault();
+          hintEl.textContent = 'Falta escolher ' + faltando() + '.';
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Atalhos vindos de outros botoes da pagina (ex.: "Agendar Banho")
+      document.querySelectorAll('[data-agendar]').forEach(link => {
+        link.addEventListener('click', () => {
+          const preset = link.dataset.agendar;
+          const alvo = box.querySelector('.chip[data-value="' + preset + '"]');
+          if (!alvo) return;
+          const grupo = alvo.parentElement.dataset.group;
+          state[grupo] = preset;
+          marcarGrupo(grupo, preset);
+          atualizar();
+        });
+      });
+
+      atualizar();
+    })();
   </script>
 </body>
 </html>
